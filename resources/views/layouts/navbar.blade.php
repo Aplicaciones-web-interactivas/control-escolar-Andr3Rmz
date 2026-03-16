@@ -1,0 +1,33 @@
+<nav class="mx-auto mb-6 flex w-full max-w-xl items-center justify-between rounded-lg border border-gray-200 bg-white px-4 py-3 shadow-sm">
+    <span class="text-lg font-bold">Control Escolar</span>
+    <div class="flex items-center gap-2 text-sm">
+        <a href="{{ route('registro') }}"
+            class="{{ request()->routeIs('registro') ? 'rounded-md bg-green-600 px-3 py-1 text-white' : 'rounded-md border border-gray-300 px-3 py-1 hover:bg-gray-100' }}">
+            Registro
+        </a>
+        <a href="{{ route('materias') }}"
+            class="{{ request()->routeIs('materias') || request()->routeIs('edit.materia') ? 'rounded-md bg-green-600 px-3 py-1 text-white' : 'rounded-md border border-gray-300 px-3 py-1 hover:bg-gray-100' }}">
+            Materias
+        </a>
+        <a href="{{ route('horarios') }}"
+            class="{{ request()->routeIs('horarios') || request()->routeIs('edit.horario') ? 'rounded-md bg-green-600 px-3 py-1 text-white' : 'rounded-md border border-gray-300 px-3 py-1 hover:bg-gray-100' }}">
+            Horarios
+        </a>
+        <a href="{{ route('grupos') }}"
+            class="{{ request()->routeIs('grupos') ? 'rounded-md bg-green-600 px-3 py-1 text-white' : 'rounded-md border border-gray-300 px-3 py-1 hover:bg-gray-100' }}">
+            Grupos
+        </a>
+        <a href="{{ route('login.vista') }}"
+            class="{{ request()->routeIs('login.vista') ? 'rounded-md bg-blue-600 px-3 py-1 text-white' : 'rounded-md border border-gray-300 px-3 py-1 hover:bg-gray-100' }}">
+            Login
+        </a>
+        @auth
+            <form action="{{ route('logout') }}" method="POST" class="inline">
+                @csrf
+                <button type="submit" class="rounded-md border border-red-300 px-3 py-1 text-red-600 hover:bg-red-50">
+                    Cerrar sesion
+                </button>
+            </form>
+        @endauth
+    </div>
+</nav>
