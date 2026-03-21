@@ -1,4 +1,4 @@
-<nav class="mx-auto mb-6 flex w-full max-w-xl items-center justify-between rounded-lg border border-gray-200 bg-white px-4 py-3 shadow-sm">
+<nav class="mx-auto mb-6 flex w-full max-w-4xl items-center justify-between rounded-lg border border-gray-200 bg-white px-4 py-3 shadow-sm">
     <span class="text-lg font-bold">Control Escolar</span>
     <div class="flex items-center gap-2 text-sm">
         <a href="{{ route('registro') }}"
@@ -14,13 +14,23 @@
             Horarios
         </a>
         <a href="{{ route('grupos') }}"
-            class="{{ request()->routeIs('grupos') ? 'rounded-md bg-green-600 px-3 py-1 text-white' : 'rounded-md border border-gray-300 px-3 py-1 hover:bg-gray-100' }}">
+            class="{{ request()->routeIs('grupos') || request()->routeIs('edit.grupo') || request()->routeIs('grupos.show') ? 'rounded-md bg-green-600 px-3 py-1 text-white' : 'rounded-md border border-gray-300 px-3 py-1 hover:bg-gray-100' }}">
             Grupos
         </a>
-        <a href="{{ route('login.vista') }}"
-            class="{{ request()->routeIs('login.vista') ? 'rounded-md bg-blue-600 px-3 py-1 text-white' : 'rounded-md border border-gray-300 px-3 py-1 hover:bg-gray-100' }}">
+        <a href="{{ route('inscripciones') }}"
+            class="{{ request()->routeIs('inscripciones') ? 'rounded-md bg-green-600 px-3 py-1 text-white' : 'rounded-md border border-gray-300 px-3 py-1 hover:bg-gray-100' }}">
+            Inscripciones
+        </a>
+        <a href="{{ route('calificaciones') }}"
+            class="{{ request()->routeIs('calificaciones') ? 'rounded-md bg-green-600 px-3 py-1 text-white' : 'rounded-md border border-gray-300 px-3 py-1 hover:bg-gray-100' }}">
+            Calificaciones
+        </a>
+        @guest
+        <a href="{{ route('login') }}"
+            class="{{ request()->routeIs('login') ? 'rounded-md bg-blue-600 px-3 py-1 text-white' : 'rounded-md border border-gray-300 px-3 py-1 hover:bg-gray-100' }}">
             Login
         </a>
+        @endguest
         @auth
             <form action="{{ route('logout') }}" method="POST" class="inline">
                 @csrf

@@ -12,6 +12,12 @@
         </div>
     @endif
 
+    @if (session('error'))
+        <div class="mb-4 rounded-md border border-red-300 bg-red-50 px-3 py-2 text-red-800">
+            {{ session('error') }}
+        </div>
+    @endif
+
     @if (isset($errors) && $errors->any())
         <div class="mb-4 rounded-md border border-red-300 bg-red-50 px-3 py-2 text-red-800">
             <ul>
@@ -37,6 +43,18 @@
             </select>
         </div>
 
+        <div>
+            <label for="user_id" class="mb-1 block font-medium">Docente</label>
+            <select id="user_id" name="user_id" class="w-full rounded-md border-2 border-gray-300 p-2" required>
+                <option value="">Selecciona un docente</option>
+                @foreach ($docentes as $docente)
+                    <option value="{{ $docente->id }}" {{ old('user_id') == $docente->id ? 'selected' : '' }}>
+                        {{ $docente->name }}
+                    </option>
+                @endforeach
+            </select>
+        </div>
+
         <div class="md:col-span-2">
             <button type="submit" class="rounded-md bg-green-600 px-4 py-2 font-semibold text-white">
                 Crear grupo
@@ -53,14 +71,20 @@
                     <th class="border px-4 py-2 text-left">Docente</th>
                     <th class="border px-4 py-2 text-left">Dia</th>
                     <th class="border px-4 py-2 text-left">Horario</th>
+                    <th class="border px-4 py-2 text-left">Inscritos</th>
+                    <th class="border px-4 py-2 text-left">Acciones</th>
                 </tr>
             </thead>
             <tbody>
                 @forelse ($grupos as $grupo)
                     <tr>
-                        <td class="border px-4 py-2">{{ $grupo->id }}</td>
+                        <td class="border px-4 py-2">
+                            <a href="{{ route('grupos.show', $grupo->id) }}" class="text-blue-500 hover:text-blue-700">
+                                #{{ $grupo->id }}
+                            </a>
+                        </td>
                         <td class="border px-4 py-2">{{ $grupo->horario?->materia?->nombre ?? 'Sin materia' }}</td>
-                        <td class="border px-4 py-2">{{ $grupo->horario?->usuario?->name ?? 'Sin docente' }}</td>
+                        <td class="border px-4 py-2">{{ $grupo->usuario?->name ?? 'Sin docente' }}</td>
                         <td class="border px-4 py-2">{{ $grupo->horario?->dia ?? 'Sin dia' }}</td>
                         <td class="border px-4 py-2">
                             @if ($grupo->horario)
@@ -69,10 +93,20 @@
                                 Sin horario
                             @endif
                         </td>
+                        <td class="border px-4 py-2">{{ $grupo->inscripciones_count }}</td>
+                        <td class="border px-4 py-2">
+                            <a href="{{ route('grupos.show', $grupo->id) }}" class="text-blue-500 hover:text-blue-700">Ver alumnos</a>
+                            <a href="{{ route('edit.grupo', $grupo->id) }}" class="ml-2 text-blue-500 hover:text-blue-700">Editar</a>
+                            <form action="{{ route('delete.grupo', $grupo->id) }}" method="POST" class="inline">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="ml-2 text-red-500 hover:text-red-700">Eliminar</button>
+                            </form>
+                        </td>
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="5" class="border px-4 py-3 text-center text-gray-500">
+                        <td colspan="7" class="border px-4 py-3 text-center text-gray-500">
                             Aun no hay grupos registrados.
                         </td>
                     </tr>

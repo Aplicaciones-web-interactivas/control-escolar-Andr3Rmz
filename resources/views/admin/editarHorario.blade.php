@@ -38,18 +38,6 @@
 			</div>
 
 			<div>
-				<label for="user_id" class="mb-1 block font-medium">Docente</label>
-				<select id="user_id" name="user_id" class="w-full rounded-md border-2 border-gray-300 p-2">
-					<option value="">Sin docente asignado</option>
-					@foreach ($usuarios as $usuario)
-						<option value="{{ $usuario->id }}" {{ old('user_id', $horario->user_id) == $usuario->id ? 'selected' : '' }}>
-							{{ $usuario->name }}
-						</option>
-					@endforeach
-				</select>
-			</div>
-
-			<div>
 				<label for="dia" class="mb-1 block font-medium">Dia</label>
 				<select id="dia" name="dia" class="w-full rounded-md border-2 border-gray-300 p-2" required>
 					@foreach (['Lunes', 'Martes', 'Miercoles', 'Jueves', 'Viernes'] as $dia)

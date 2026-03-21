@@ -47,12 +47,12 @@
                 </div>
 
                 <div>
-                    <label for="password" class="mb-1 block font-medium">Contrasena</label>
+                    <label for="password" class="mb-1 block font-medium">Contraseña</label>
                     <input
                         type="password"
                         id="password"
                         name="password"
-                        placeholder="Ingresa tu contrasena"
+                        placeholder="Ingresa tu contraseña"
                         class="w-full rounded-md border-2 border-gray-300 p-2"
                         required
                     >

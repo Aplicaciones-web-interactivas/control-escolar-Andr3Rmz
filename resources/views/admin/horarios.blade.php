@@ -94,8 +94,8 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="6" class="border px-4 py-3 text-center text-gray-500">
-                                Aun no hay horarios registrados.
+                            <td colspan="5" class="border px-4 py-3 text-center text-gray-500">
+                                No hay horarios registrados.
                             </td>
                         </tr>
                     @endforelse

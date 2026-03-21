@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class horario extends Model
 {
@@ -11,7 +12,6 @@ class horario extends Model
 
     protected $fillable = [
         'materia_id',
-        'user_id',
         'dia',
         'hora_inicio',
         'hora_fin',
@@ -22,8 +22,8 @@ class horario extends Model
         return $this->belongsTo(Materia::class, 'materia_id');
     }
 
-    public function usuario(): BelongsTo
+    public function grupos(): HasMany
     {
-        return $this->belongsTo(User::class, 'user_id');
+        return $this->hasMany(grupo::class, 'horario_id');
     }
 }
