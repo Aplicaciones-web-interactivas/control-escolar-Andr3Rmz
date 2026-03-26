@@ -79,7 +79,7 @@ class AdminController extends Controller
 
     public function vistaMaterias()
     {
-        $materias = Materia::all();
+        $materias = Materia::orderBy('nombre')->paginate(5);
 
         return view('admin.materias', compact('materias'));
     }
@@ -142,7 +142,7 @@ class AdminController extends Controller
 
     public function vistaHorarios()
     {
-        $horarios = Horario::with('materia')->get();
+        $horarios = Horario::with('materia')->orderBy('dia')->orderBy('hora_inicio')->paginate(5);
         $materias = Materia::orderBy('nombre')->get();
 
         return view('admin.horarios', compact('horarios', 'materias'));
@@ -152,14 +152,22 @@ class AdminController extends Controller
     {
         $validated = $request->validate([
             'materia_id' => 'required|exists:materias,id',
-            'dia' => 'required|string|in:Lunes,Martes,Miercoles,Jueves,Viernes',
+            'dias' => 'required|array|min:1',
+            'dias.*' => 'required|string|in:Lunes,Martes,Miercoles,Jueves,Viernes',
             'hora_inicio' => 'required|date_format:H:i',
             'hora_fin' => 'required|date_format:H:i|after:hora_inicio',
         ]);
 
-        Horario::create($validated);
+        foreach ($validated['dias'] as $dia) {
+            Horario::create([
+                'materia_id' => $validated['materia_id'],
+                'dia' => $dia,
+                'hora_inicio' => $validated['hora_inicio'],
+                'hora_fin' => $validated['hora_fin'],
+            ]);
+        }
 
-        return redirect()->route('horarios')->with('success', 'Horario guardado correctamente.');
+        return redirect()->route('horarios')->with('success', 'Horarios guardados correctamente.');
     }
 
     public function deleteHorario($id)
@@ -212,7 +220,7 @@ class AdminController extends Controller
     {
         $horarios = Horario::with('materia')->orderBy('dia')->orderBy('hora_inicio')->get();
         $docentes = User::orderBy('name')->get();
-        $grupos = Grupo::with(['horario.materia', 'usuario'])->withCount('inscripciones')->latest()->get();
+        $grupos = Grupo::with(['horario.materia', 'usuario'])->withCount('inscripciones')->latest()->paginate(5);
 
         return view('admin.grupos', compact('horarios', 'docentes', 'grupos'));
     }
@@ -234,13 +242,15 @@ class AdminController extends Controller
         $grupo = Grupo::with([
             'horario.materia',
             'usuario',
-            'inscripciones.usuario',
             'calificaciones',
         ])->findOrFail($id);
 
+        $inscripciones = Inscripcion::with('usuario')
+            ->where('grupo_id', $grupo->id)
+            ->paginate(5);
         $calificaciones = $grupo->calificaciones->keyBy('usuario_id');
 
-        return view('admin.grupoDetalle', compact('grupo', 'calificaciones'));
+        return view('admin.grupoDetalle', compact('grupo', 'inscripciones', 'calificaciones'));
     }
 
     public function registroGrupo($id)
@@ -287,7 +297,7 @@ class AdminController extends Controller
     {
         $grupos = Grupo::with(['horario.materia', 'usuario'])->latest()->get();
         $alumnos = User::where('rol', 'user')->orderBy('name')->get();
-        $inscripciones = Inscripcion::with(['usuario', 'grupo.horario.materia', 'grupo.usuario'])->latest()->get();
+        $inscripciones = Inscripcion::with(['usuario', 'grupo.horario.materia', 'grupo.usuario'])->latest()->paginate(5);
 
         return view('admin.inscripciones', compact('grupos', 'alumnos', 'inscripciones'));
     }
@@ -335,15 +345,20 @@ class AdminController extends Controller
     {
         $grupos = Grupo::with(['horario.materia', 'usuario'])->latest()->get();
         $grupo = null;
+        $inscripciones = collect();
         $calificaciones = collect();
 
         if ($request->filled('grupo_id')) {
-            $grupo = Grupo::with(['horario.materia', 'usuario', 'inscripciones.usuario', 'calificaciones'])
+            $grupo = Grupo::with(['horario.materia', 'usuario', 'calificaciones'])
                 ->findOrFail($request->input('grupo_id'));
+            $inscripciones = Inscripcion::with('usuario')
+                ->where('grupo_id', $grupo->id)
+                ->paginate(5)
+                ->appends(['grupo_id' => $grupo->id]);
             $calificaciones = $grupo->calificaciones->keyBy('usuario_id');
         }
 
-        return view('admin.calificaciones', compact('grupos', 'grupo', 'calificaciones'));
+        return view('admin.calificaciones', compact('grupos', 'grupo', 'inscripciones', 'calificaciones'));
     }
 
     public function updateCalificacion(Request $request, $grupoId, $usuarioId)

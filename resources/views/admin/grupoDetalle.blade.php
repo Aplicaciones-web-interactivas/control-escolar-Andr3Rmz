@@ -3,7 +3,7 @@
 
 @include('layouts.navbar')
 
-<div class="mx-auto w-full max-w-4xl rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
+<div class="mx-auto w-full max-w-5xl rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
     <h1 class="mb-4 text-3xl font-black">Grupo #{{ $grupo->id }}</h1>
 
     @if (session('success'))
@@ -33,17 +33,17 @@
     </div>
 
     <div class="mb-4">
-        <a href="{{ route('inscripciones') }}" class="rounded-md bg-green-600 px-4 py-2 font-semibold text-white">
+        <a href="{{ route('inscripciones') }}" class="btn-press rounded-md bg-green-600 px-4 py-2 font-semibold text-white shadow-sm">
             Administrar inscripciones
         </a>
-        <a href="{{ route('calificaciones', ['grupo_id' => $grupo->id]) }}" class="ml-2 rounded-md border border-gray-300 px-4 py-2 font-semibold text-gray-700 hover:bg-gray-100">
+        <a href="{{ route('calificaciones', ['grupo_id' => $grupo->id]) }}" class="btn-press ml-2 rounded-md border border-gray-300 px-4 py-2 font-semibold text-gray-700 hover:bg-gray-100">
             Asignar calificaciones
         </a>
     </div>
 
-    <div class="overflow-x-auto">
-        <table class="min-w-full border border-gray-200 text-sm">
-            <thead class="bg-gray-50">
+    <div class="overflow-x-auto table-shell">
+        <table class="min-w-full text-sm">
+            <thead class="table-head">
                 <tr>
                     <th class="border px-4 py-2 text-left">Alumno</th>
                     <th class="border px-4 py-2 text-left">Clave institucional</th>
@@ -51,8 +51,8 @@
                 </tr>
             </thead>
             <tbody>
-                @forelse ($grupo->inscripciones as $inscripcion)
-                    <tr>
+                @forelse ($inscripciones as $inscripcion)
+                    <tr class="table-row">
                         <td class="border px-4 py-2">{{ $inscripcion->usuario?->name ?? 'Sin alumno' }}</td>
                         <td class="border px-4 py-2">{{ $inscripcion->usuario?->clave_institucional ?? '-' }}</td>
                         <td class="border px-4 py-2">
@@ -68,6 +68,10 @@
                 @endforelse
             </tbody>
         </table>
+    </div>
+
+    <div class="mt-4">
+        {{ $inscripciones->onEachSide(1)->links() }}
     </div>
 </div>
 

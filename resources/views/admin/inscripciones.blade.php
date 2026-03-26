@@ -3,7 +3,7 @@
 
 @include('layouts.navbar')
 
-<div class="mx-auto w-full max-w-4xl rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
+<div class="mx-auto w-full max-w-5xl rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
     <h1 class="mb-4 text-3xl font-black">Inscripciones de alumnos</h1>
 
     @if (session('success'))
@@ -60,15 +60,15 @@
         </div>
 
         <div class="md:col-span-2">
-            <button type="submit" class="rounded-md bg-green-600 px-4 py-2 font-semibold text-white">
+            <button type="submit" class="btn-press rounded-md bg-green-600 px-4 py-2 font-semibold text-white shadow-sm">
                 Inscribir alumno
             </button>
         </div>
     </form>
 
-    <div class="overflow-x-auto">
-        <table class="min-w-full border border-gray-200 text-sm">
-            <thead class="bg-gray-50">
+    <div class="overflow-x-auto table-shell">
+        <table class="min-w-full text-sm">
+            <thead class="table-head">
                 <tr>
                     <th class="border px-4 py-2 text-left">Alumno</th>
                     <th class="border px-4 py-2 text-left">Grupo</th>
@@ -79,7 +79,7 @@
             </thead>
             <tbody>
                 @forelse ($inscripciones as $inscripcion)
-                    <tr>
+                    <tr class="table-row">
                         <td class="border px-4 py-2">{{ $inscripcion->usuario?->name ?? 'Sin alumno' }}</td>
                         <td class="border px-4 py-2">
                             <a href="{{ route('grupos.show', $inscripcion->grupo_id) }}" class="text-blue-500 hover:text-blue-700">
@@ -92,7 +92,7 @@
                             <form action="{{ route('delete.inscripcion', $inscripcion->id) }}" method="POST" class="inline">
                                 @csrf
                                 @method('DELETE')
-                                <button type="submit" class="text-red-500 hover:text-red-700">Desinscribir</button>
+                                <button type="submit" class="btn-press text-red-500 hover:text-red-700">Desinscribir</button>
                             </form>
                         </td>
                     </tr>
@@ -105,6 +105,10 @@
                 @endforelse
             </tbody>
         </table>
+    </div>
+
+    <div class="mt-4">
+        {{ $inscripciones->onEachSide(1)->links() }}
     </div>
 </div>
 

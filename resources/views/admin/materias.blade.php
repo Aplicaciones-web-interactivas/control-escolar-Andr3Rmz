@@ -3,7 +3,7 @@
 
     @include('layouts.navbar')
 
-    <div class="mx-auto w-full max-w-xl rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
+    <div class="mx-auto w-full max-w-4xl rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
         <h1 class="mb-4 text-3xl font-black">Registro de materias</h1>
 
         @if (session('success'))
@@ -35,22 +35,23 @@
                     <input type="text" id="codigo" name="codigo" value="{{ old('codigo') }}"
                         placeholder="Ejemplo: MAT101" class="w-full rounded-md border-2 border-gray-300 p-2" required>
                 </div>
-                <button type="submit" class="rounded-md bg-green-600 px-4 py-2 font-semibold text-white">
+                <button type="submit" class="btn-press rounded-md bg-green-600 px-4 py-2 font-semibold text-white shadow-sm">
                     Guardar materia
                 </button>
             </form>
 
-            <table>
-                <thead>
+            <div class="mt-6 overflow-x-auto table-shell">
+            <table class="min-w-full text-sm">
+                <thead class="table-head">
                     <tr>
-                        <th class="border px-4 py-2">Nombre</th>
-                        <th class="border px-4 py-2">Codigo</th>
-                        <th class="border px-4 py-2">Acciones</th>
+                        <th class="border px-4 py-2 text-left">Nombre</th>
+                        <th class="border px-4 py-2 text-left">Codigo</th>
+                        <th class="border px-4 py-2 text-left">Acciones</th>
                     </tr>
                 </thead>
                 <tbody>
-                    @foreach ($materias as $materia)
-                        <tr>
+                    @forelse ($materias as $materia)
+                        <tr class="table-row">
                             <td class="border px-4 py-2">{{ $materia->nombre }}</td>
                             <td class="border px-4 py-2">{{ $materia->clave }}</td>
                             <td class="border px-4 py-2">
@@ -59,13 +60,24 @@
                                 <form action="{{ route('delete.materia', $materia->id) }}" method="POST" class="inline">
                                     @csrf
                                     @method('DELETE')
-                                    <button type="submit" class="text-red-500 hover:text-red-700">Eliminar</button>
+                                    <button type="submit" class="btn-press text-red-500 hover:text-red-700">Eliminar</button>
                                 </form>
                             </td>
                         </tr>
-                    @endforeach
+                    @empty
+                        <tr>
+                            <td colspan="3" class="border px-4 py-3 text-center text-gray-500">
+                                No hay materias registradas.
+                            </td>
+                        </tr>
+                    @endforelse
                 </tbody>
             </table>
+            </div>
+
+            <div class="mt-4">
+                {{ $materias->onEachSide(1)->links() }}
+            </div>
         </div>
     </div>
 

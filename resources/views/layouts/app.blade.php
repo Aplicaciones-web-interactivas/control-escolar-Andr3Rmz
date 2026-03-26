@@ -14,7 +14,7 @@
             </style>
         @endif
 </head>
-<body class="bg-white text-black min-h-screen p-6 lg:p-8">
+<body class="min-h-screen bg-gradient-to-b from-slate-50 to-white p-6 text-black lg:p-8">
     @yield('content')
 </body>
 </html>

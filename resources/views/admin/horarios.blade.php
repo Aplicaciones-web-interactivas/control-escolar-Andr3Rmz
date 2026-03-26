@@ -3,7 +3,7 @@
 
 @include('layouts.navbar')
 
-    <div class="mx-auto w-full max-w-4xl rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
+    <div class="mx-auto w-full max-w-5xl rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
         <h1 class="mb-4 text-3xl font-black">Registro de horarios</h1>
 
         @if (session('success'))
@@ -36,14 +36,22 @@
                 </select>
             </div>
 
-            <div>
-                <label for="dia" class="mb-1 block font-medium">Dia</label>
-                <select id="dia" name="dia" class="w-full rounded-md border-2 border-gray-300 p-2" required>
-                    <option value="">Selecciona un dia</option>
+            <div class="md:col-span-2">
+                <span class="mb-1 block font-medium">Dias</span>
+                <div class="grid gap-2 sm:grid-cols-2 md:grid-cols-5">
                     @foreach (['Lunes', 'Martes', 'Miercoles', 'Jueves', 'Viernes'] as $dia)
-                        <option value="{{ $dia }}" {{ old('dia') == $dia ? 'selected' : '' }}>{{ $dia }}</option>
+                        <label class="inline-flex items-center gap-2 rounded-md border border-gray-300 px-3 py-2">
+                            <input
+                                type="checkbox"
+                                name="dias[]"
+                                value="{{ $dia }}"
+                                class="h-4 w-4"
+                                {{ in_array($dia, old('dias', [])) ? 'checked' : '' }}
+                            >
+                            <span>{{ $dia }}</span>
+                        </label>
                     @endforeach
-                </select>
+                </div>
             </div>
 
             <div>
@@ -59,15 +67,15 @@
             </div>
 
             <div class="md:col-span-2">
-                <button type="submit" class="rounded-md bg-green-600 px-4 py-2 font-semibold text-white">
+                <button type="submit" class="btn-press rounded-md bg-green-600 px-4 py-2 font-semibold text-white shadow-sm">
                     Guardar horario
                 </button>
             </div>
         </form>
 
-        <div class="overflow-x-auto">
-            <table class="min-w-full border border-gray-200 text-sm">
-                <thead class="bg-gray-50">
+        <div class="overflow-x-auto table-shell">
+            <table class="min-w-full text-sm">
+                <thead class="table-head">
                     <tr>
                         <th class="border px-4 py-2 text-left">Materia</th>
                         <th class="border px-4 py-2 text-left">Dia</th>
@@ -78,7 +86,7 @@
                 </thead>
                 <tbody>
                     @forelse ($horarios as $horario)
-                        <tr>
+                        <tr class="table-row">
                             <td class="border px-4 py-2">{{ $horario->materia?->nombre ?? 'Sin materia' }}</td>
                             <td class="border px-4 py-2">{{ $horario->dia }}</td>
                             <td class="border px-4 py-2">{{ substr($horario->hora_inicio, 0, 5) }}</td>
@@ -88,7 +96,7 @@
                                 <form action="{{ route('delete.horario', $horario->id) }}" method="POST" class="inline">
                                     @csrf
                                     @method('DELETE')
-                                    <button type="submit" class="text-red-500 hover:text-red-700">Eliminar</button>
+                                    <button type="submit" class="btn-press text-red-500 hover:text-red-700">Eliminar</button>
                                 </form>
                             </td>
                         </tr>
@@ -101,6 +109,10 @@
                     @endforelse
                 </tbody>
             </table>
+        </div>
+
+        <div class="mt-4">
+            {{ $horarios->onEachSide(1)->links() }}
         </div>
     </div>
 

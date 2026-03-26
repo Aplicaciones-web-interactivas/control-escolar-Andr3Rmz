@@ -9,3 +9,33 @@
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
+
+@layer components {
+    .btn-press {
+        transition: transform 120ms ease, box-shadow 120ms ease, filter 120ms ease;
+    }
+
+    .btn-press:active {
+        transform: translateY(1px) scale(0.98);
+        filter: saturate(0.9);
+    }
+
+    .table-shell {
+        border: 1px solid rgb(229 231 235);
+        border-radius: 0.75rem;
+        overflow: hidden;
+        background: #fff;
+    }
+
+    .table-head {
+        background: rgb(249 250 251);
+    }
+
+    .table-row {
+        transition: background-color 140ms ease;
+    }
+
+    .table-row:hover {
+        background: rgb(249 250 251);
+    }
+}

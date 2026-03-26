@@ -3,7 +3,7 @@
 
 @include('layouts.navbar')
 
-<div class="mx-auto w-full max-w-4xl rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
+<div class="mx-auto w-full max-w-5xl rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
     <h1 class="mb-4 text-3xl font-black">Asignacion de calificaciones</h1>
 
     @if (session('success'))
@@ -46,7 +46,7 @@
         </div>
 
         <div class="md:col-span-2">
-            <button type="submit" class="rounded-md bg-green-600 px-4 py-2 font-semibold text-white">
+            <button type="submit" class="btn-press rounded-md bg-green-600 px-4 py-2 font-semibold text-white shadow-sm">
                 Cargar alumnos del grupo
             </button>
         </div>
@@ -59,9 +59,9 @@
             | Docente: {{ $grupo->usuario?->name ?? 'Sin docente' }}
         </div>
 
-        <div class="overflow-x-auto">
-            <table class="min-w-full border border-gray-200 text-sm">
-                <thead class="bg-gray-50">
+        <div class="overflow-x-auto table-shell">
+            <table class="min-w-full text-sm">
+                <thead class="table-head">
                     <tr>
                         <th class="border px-4 py-2 text-left">Alumno</th>
                         <th class="border px-4 py-2 text-left">Clave institucional</th>
@@ -70,8 +70,8 @@
                     </tr>
                 </thead>
                 <tbody>
-                    @forelse ($grupo->inscripciones as $inscripcion)
-                        <tr>
+                    @forelse ($inscripciones as $inscripcion)
+                        <tr class="table-row">
                             <td class="border px-4 py-2">{{ $inscripcion->usuario?->name ?? 'Sin alumno' }}</td>
                             <td class="border px-4 py-2">{{ $inscripcion->usuario?->clave_institucional ?? '-' }}</td>
                             <td class="border px-4 py-2">
@@ -90,7 +90,7 @@
                                     >
                             </td>
                             <td class="border px-4 py-2">
-                                    <button type="submit" class="rounded-md bg-green-600 px-3 py-1 font-semibold text-white">
+                                    <button type="submit" class="btn-press rounded-md bg-green-600 px-3 py-1 font-semibold text-white shadow-sm">
                                         Guardar
                                     </button>
                                 </form>
@@ -105,6 +105,10 @@
                     @endforelse
                 </tbody>
             </table>
+        </div>
+
+        <div class="mt-4">
+            {{ $inscripciones->onEachSide(1)->links() }}
         </div>
     @endif
 </div>
