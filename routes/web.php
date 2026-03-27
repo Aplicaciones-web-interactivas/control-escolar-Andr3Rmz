@@ -42,5 +42,21 @@ Route::middleware('auth')->group(function () {
     // Rutas para calificaciones
     Route::get('/calificaciones', [AdminController::class, 'vistaCalificaciones'])->name('calificaciones');
     Route::put('/calificacion/{grupoId}/{usuarioId}', [AdminController::class, 'updateCalificacion'])->name('update.calificacion');
+
+    // Rutas para tareas (maestro)
+    Route::get('/tareas', [AdminController::class, 'vistaTareas'])->name('tareas');
+    Route::get('/tareas/crear', [AdminController::class, 'vistaCrearTarea'])->name('tareas.crear');
+    Route::post('/tareas', [AdminController::class, 'saveTarea'])->name('tareas.guardar');
+    Route::get('/tareas/{id}/editar', [AdminController::class, 'editTarea'])->name('tareas.editar');
+    Route::put('/tareas/{id}', [AdminController::class, 'updateTarea'])->name('tareas.actualizar');
+    Route::delete('/tareas/{id}', [AdminController::class, 'deleteTarea'])->name('tareas.eliminar');
+    Route::get('/tareas/{id}/entregas', [AdminController::class, 'vistaEntregas'])->name('tareas.entregas');
+    Route::put('/entregas/{id}/revisar', [AdminController::class, 'marcarRevisada'])->name('entregas.revisar');
+    Route::get('/entregas/{id}/ver', [AdminController::class, 'verEntrega'])->name('entregas.ver');
+
+    // Rutas para tareas (alumno)
+    Route::get('/mis-tareas', [AdminController::class, 'vistaAlumnoTareas'])->name('alumno.tareas');
+    Route::get('/mis-tareas/{id}', [AdminController::class, 'vistaAlumnoTareaDetalle'])->name('alumno.tarea.detalle');
+    Route::post('/mis-tareas/{id}/entregar', [AdminController::class, 'subirEntrega'])->name('alumno.tarea.entregar');
 });
 

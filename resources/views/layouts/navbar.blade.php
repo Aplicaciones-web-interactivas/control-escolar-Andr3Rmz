@@ -1,6 +1,6 @@
-<nav class="mx-auto mb-6 flex w-full max-w-4xl items-center justify-between rounded-lg border border-gray-200 bg-white px-4 py-3 shadow-sm">
+<nav class="mx-auto mb-6 flex w-full max-w-5xl flex-wrap items-start justify-between gap-3 rounded-lg border border-gray-200 bg-white px-4 py-3 shadow-sm md:items-center">
     <span class="text-lg font-bold">Control Escolar</span>
-    <div class="flex items-center gap-2 text-sm">
+    <div class="flex flex-wrap items-center gap-3 text-sm md:gap-4">
         <a href="{{ route('registro') }}"
             class="{{ request()->routeIs('registro') ? 'rounded-md bg-green-600 px-3 py-1 text-white' : 'rounded-md border border-gray-300 px-3 py-1 hover:bg-gray-100' }}">
             Registro
@@ -24,6 +24,14 @@
         <a href="{{ route('calificaciones') }}"
             class="{{ request()->routeIs('calificaciones') ? 'rounded-md bg-green-600 px-3 py-1 text-white' : 'rounded-md border border-gray-300 px-3 py-1 hover:bg-gray-100' }}">
             Calificaciones
+        </a>
+        <a href="{{ route('tareas') }}"
+            class="{{ request()->routeIs('tareas') || request()->routeIs('tareas.*') ? 'rounded-md bg-green-600 px-3 py-1 text-white' : 'rounded-md border border-gray-300 px-3 py-1 hover:bg-gray-100' }}">
+            Tareas
+        </a>
+        <a href="{{ route('alumno.tareas') }}"
+            class="{{ request()->routeIs('alumno.tareas') || request()->routeIs('alumno.tarea.*') ? 'rounded-md bg-green-600 px-3 py-1 text-white' : 'rounded-md border border-gray-300 px-3 py-1 hover:bg-gray-100' }}">
+            Mis tareas
         </a>
         @guest
         <a href="{{ route('login') }}"

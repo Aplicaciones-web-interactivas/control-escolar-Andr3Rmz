@@ -63,4 +63,14 @@ class User extends Authenticatable
     {
         return $this->hasMany(grupo::class, 'user_id');
     }
+
+    public function tareas(): HasMany
+    {
+        return $this->hasMany(Tarea::class, 'user_id');
+    }
+
+    public function entregas(): HasMany
+    {
+        return $this->hasMany(Entrega::class, 'usuario_id');
+    }
 }

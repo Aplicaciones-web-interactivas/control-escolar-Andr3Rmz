@@ -34,4 +34,9 @@ class grupo extends Model
     {
         return $this->hasMany(calificacion::class, 'grupo_id');
     }
+
+    public function tareas(): HasMany
+    {
+        return $this->hasMany(Tarea::class, 'grupo_id');
+    }
 }
